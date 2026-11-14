@@ -1,8 +1,10 @@
 #pragma once
 
-#ifndef bool
-#define bool int
-#endif
+#include <stddef.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
 
 typedef struct {
     char* original;
@@ -27,8 +29,8 @@ typedef struct {
 
 void BeaconFormatAlloc(formatp* format, int maxsz);
 void BeaconFormatReset(formatp* format);
-void BeaconFormatAppend(formatp* format, char* text, int len);
-void BeaconFormatPrintf(formatp* format, char* fmt, ...);
+void BeaconFormatAppend(formatp* format, const char* text, int len);
+void BeaconFormatPrintf(formatp* format, const char* fmt, ...);
 char* BeaconFormatToString(formatp* format, int* size);
 void BeaconFormatFree(formatp* format);
 void BeaconFormatInt(formatp* format, int value);
@@ -38,6 +40,11 @@ void BeaconFormatInt(formatp* format, int value);
 #define CALLBACK_OUTPUT_UTF8 0x20
 #define CALLBACK_ERROR 0x0d
 
-void BeaconOutput(int type, char* data, int len);
-void BeaconPrintf(int type, char* fmt, ...);
-bool BeaconIsRoot();
+void BeaconOutput(int type, const char* data, int len);
+void BeaconPrintf(int type, const char* fmt, ...);
+int BeaconIsRoot();
+int BeaconIsAdmin();
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus
